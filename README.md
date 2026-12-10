@@ -1,66 +1,59 @@
-<div align="center">
+![Relay AI project banner](assets/banner.svg)
 
 # Relay AI
 
-### LLM Orchestration and Developer Automation Framework
+Iterative developer workflows need to select useful source context and determine whether a model turn completed. Relay explores those problems through source analysis and versioned browser mediated prototypes.
 
-Python, Browser Automation, LLM Integration
+## Implemented functionality
 
-**Independent Engineering Portfolio Project**
+- AST indexing provides Python declaration and source views.
+- Playwright supports browser mediated model interaction.
+- Selected candidates check observed output and local state before advancing an iteration.
+- Versioned files capture composer and reliability experiments.
 
-[Developer Portfolio](https://nihar-thatikonda.pages.dev)
+## Technology stack
 
-</div>
+Python, Playwright, Python AST, Git, PyAutoGUI and Pillow in the dependency manifest.
 
----
+## Architecture
 
-## Overview
+```mermaid
+flowchart LR
+    S[Selected source tree] --> I[AST index] --> B[Bounded workflow context]
+    B --> M[Browser model turn] --> V[Response and state checks]
+    V --> D[Candidate decision]
+    D --> B
+```
 
-LLM Orchestration and Developer Automation Framework.
+## Data and execution flow
 
-This repository contains a curated source snapshot
-prepared for technical portfolio review.
+Source analysis produces a focused context view. A candidate coordinates a model turn, observes workflow state and decides when to advance. The diagram represents the design across the visible prototype files.
 
-## Engineering Areas
+## Engineering decisions
 
-- AI-assisted engineering workflows
-- Source context management
-- Browser-based model interaction
-- Iterative orchestration prototypes
+Structured source views reduce the context volume. Candidate state checks reduce ambiguity when browser and local state change between turns.
 
-## Technology Stack
+## Repository structure
 
-Python, Browser Automation, LLM Integration
+| Path | Responsibility |
+| --- | --- |
+| [`context_reader.py`](context_reader.py) | Python AST indexing |
+| [`relay.py`](relay.py) | Base orchestration prototype |
+| [`relay_v52.py`](relay_v52.py) | Versioned candidate |
+| [`relay_v52_composer_fix.py`](relay_v52_composer_fix.py) | Composer experiment |
+| [`relay_v52_reliable.py`](relay_v52_reliable.py) | Turn and candidate state checks |
+| [`requirements.txt`](requirements.txt) | Package manifest |
 
-## Source Structure
+## Setup and limitations
 
-The repository preserves selected application modules
-and available dependency manifests from the development
-workspace.
+The reliability candidate imports support modules absent from this snapshot, including relay_v42 and relay_v50. External UI compatibility and complete execution were unverified.
 
-## Security and Privacy
+## Security and privacy
 
-- Runtime credentials are not intentionally included.
-- Personal databases and browser sessions are excluded.
-- Original private Git history is not included.
-- Local configuration must be supplied by the operator.
-
-## Running the Application
-
-Inspect the dependency manifests and source entry points.
-
-This is a curated development snapshot. Full build and
-runtime compatibility have not yet been verified.
-
-## Project Status
-
-Independent development project.
-Implementation review and deployment documentation
-are in progress.
+Treat source context and model output as untrusted. Keep credentials and authenticated browser sessions out of public source and review proposed changes in an isolated checkout.
 
 ## Developer
 
-Nihar Thatikonda
+Nihar Thatikonda · Applied AI and Software Developer
 
-[GitHub](https://github.com/polymath91) |
-[Portfolio](https://nihar-thatikonda.pages.dev)
+[GitHub profile](https://github.com/polymath91) · [Developer portfolio](https://nihar-thatikonda.pages.dev)
